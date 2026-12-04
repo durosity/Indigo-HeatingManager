@@ -1,0 +1,7 @@
+# Indigo auto-installed packages
+Contents/Packages/
+Contents/Resources/
+*.pyc
+__pycache__/
+.DS_Store
+*.bak

@@ -1,0 +1,1213 @@
+<?xml version="1.0"?>
+<Devices>
+    <Device type="relay" id="hotWaterTank">
+        <Name>Hot Water Tank</Name>
+        <ConfigUI>
+
+            <!-- ============ TEMPERATURE SENSORS ============ -->
+            <Field type="label" id="lblSensors" fontColor="darkgray">
+                <Label>━━━ Temperature Sensors ━━━</Label>
+            </Field>
+
+            <Field type="menu" id="topSensorDevice">
+                <Label>Top sensor device:</Label>
+                <List class="self" filter="" method="getSensorDevices" dynamicReload="true"/>
+                <CallbackMethod>onSensorDeviceChanged</CallbackMethod>
+            </Field>
+            <Field type="menu" id="topSensorState">
+                <Label>Top sensor state:</Label>
+                <List class="self" filter="topSensorDevice" method="getDeviceStates" dynamicReload="true"/>
+            </Field>
+
+            <Field type="menu" id="bottomSensorDevice">
+                <Label>Bottom sensor device:</Label>
+                <List class="self" filter="" method="getSensorDevices" dynamicReload="true"/>
+                <CallbackMethod>onSensorDeviceChanged</CallbackMethod>
+            </Field>
+            <Field type="menu" id="bottomSensorState">
+                <Label>Bottom sensor state:</Label>
+                <List class="self" filter="bottomSensorDevice" method="getDeviceStates" dynamicReload="true"/>
+            </Field>
+
+            <Field type="menu" id="feedSensorDevice">
+                <Label>Hot water feed sensor (after gas boiler):</Label>
+                <List class="self" filter="" method="getSensorDevices" dynamicReload="true"/>
+                <CallbackMethod>onSensorDeviceChanged</CallbackMethod>
+            </Field>
+            <Field type="menu" id="feedSensorState">
+                <Label>Feed sensor state:</Label>
+                <List class="self" filter="feedSensorDevice" method="getDeviceStates" dynamicReload="true"/>
+            </Field>
+            <Field type="label" id="lblFeedHint" fontColor="darkgray" fontSize="small">
+                <Label>Optional. Used for early gas-boiler fault detection. Pick a sensor on the pipe coming out of the gas boiler / heat exchanger feeding the tank. Not used for electric heating since that's an internal immersion.</Label>
+            </Field>
+
+            <Field type="menu" id="tempUnits" defaultValue="C">
+                <Label>Temperature units:</Label>
+                <List>
+                    <Option value="C">Celsius</Option>
+                    <Option value="F">Fahrenheit</Option>
+                </List>
+            </Field>
+
+            <Field type="textfield" id="avgWeightTop" defaultValue="40">
+                <Label>Top sensor weight (%):</Label>
+            </Field>
+            <Field type="textfield" id="avgWeightBottom" defaultValue="60">
+                <Label>Bottom sensor weight (%):</Label>
+            </Field>
+            <Field type="label" id="lblWeightHint" fontColor="darkgray" fontSize="small">
+                <Label>Weights must sum to 100. Default favours the bottom sensor since cold water sinks.</Label>
+            </Field>
+
+            <Field type="textfield" id="sensorMaxStaleMins" defaultValue="30">
+                <Label>Sensor stale threshold (mins):</Label>
+            </Field>
+
+            <!-- ============ HEATING OUTPUTS ============ -->
+            <Field type="label" id="lblHeating" fontColor="darkgray">
+                <Label>━━━ Heating Outputs ━━━</Label>
+            </Field>
+
+            <Field type="checkbox" id="gasEnabled" defaultValue="true">
+                <Label>Allow gas heating</Label>
+            </Field>
+            <Field type="menu" id="gasRelayDevice" visibleBindingId="gasEnabled" visibleBindingValue="true">
+                <Label>Gas relay device:</Label>
+                <List class="indigo.devices" filter="indigo.relay"/>
+            </Field>
+            <Field type="textfield" id="gasAvailability" defaultValue="05:30-00:30" visibleBindingId="gasEnabled" visibleBindingValue="true">
+                <Label>Gas availability:</Label>
+            </Field>
+
+            <Field type="checkbox" id="electricEnabled" defaultValue="true">
+                <Label>Allow electric heating</Label>
+            </Field>
+            <Field type="menu" id="electricRelayDevice" visibleBindingId="electricEnabled" visibleBindingValue="true">
+                <Label>Electric relay device:</Label>
+                <List class="indigo.devices" filter="indigo.relay"/>
+            </Field>
+            <Field type="textfield" id="electricAvailability" defaultValue="00:30-05:30" visibleBindingId="electricEnabled" visibleBindingValue="true">
+                <Label>Electric availability:</Label>
+            </Field>
+
+            <Field type="label" id="lblAvailHint" fontColor="darkgray" fontSize="small">
+                <Label>Format: HH:MM-HH:MM,HH:MM-HH:MM (24h, comma-separated windows). Times are 00:00 to 23:59. A window with end before start wraps past midnight (e.g. 05:30-00:30). Both fields together must cover the full day with no gaps.</Label>
+            </Field>
+
+            <!-- ============ SETPOINTS ============ -->
+            <Field type="label" id="lblSetpoints" fontColor="darkgray">
+                <Label>━━━ Setpoints ━━━</Label>
+            </Field>
+
+            <Field type="textfield" id="targetTemp" defaultValue="65">
+                <Label>Target temperature:</Label>
+            </Field>
+            <Field type="textfield" id="minimumUpperTemp" defaultValue="50">
+                <Label>Minimum upper temperature:</Label>
+            </Field>
+            <Field type="textfield" id="minimumLowerTemp" defaultValue="30">
+                <Label>Minimum lower temperature:</Label>
+            </Field>
+            <Field type="textfield" id="maxSafetyTemp" defaultValue="70">
+                <Label>Max safety temperature:</Label>
+            </Field>
+            <Field type="textfield" id="hysteresis" defaultValue="2">
+                <Label>Hysteresis (°):</Label>
+            </Field>
+            <Field type="label" id="lblSetpointsHint" fontColor="darkgray" fontSize="small">
+                <Label>Heating engages whenever either sensor falls below its minimum, and stops once both are at minimum + hysteresis. The target temperature is used by boost and presence heating to fill the tank. Max safety is a hard ceiling - exceeding it on either sensor stops heating immediately. Any field accepts a number or a variable substitution like %%v:123456789%%.</Label>
+            </Field>
+
+            <!-- ============ TANK SPECIFICATIONS ============ -->
+            <Field type="label" id="lblSpecs" fontColor="darkgray">
+                <Label>━━━ Tank Specifications (optional) ━━━</Label>
+            </Field>
+
+            <Field type="textfield" id="tankCapacityLitres" defaultValue="">
+                <Label>Tank capacity (litres):</Label>
+            </Field>
+            <Field type="textfield" id="boilerPowerKw" defaultValue="">
+                <Label>Boiler power (kW):</Label>
+            </Field>
+            <Field type="textfield" id="immersionPowerKw" defaultValue="">
+                <Label>Immersion heater power (kW):</Label>
+            </Field>
+            <Field type="label" id="lblSpecsHint" fontColor="darkgray" fontSize="small">
+                <Label>Optional information about your tank's physical characteristics. Used for: (a) sanity-checking learned heat rates against theoretical, (b) bootstrap ETA estimates before enough samples have been collected, (c) future energy/cost calculations, (d) future anomaly detection (e.g. spotting unexpected cooling that might indicate a leak). Leave blank if unknown — the plugin still learns from observation.</Label>
+            </Field>
+
+            <!-- ============ HEAT SOURCE GEOMETRY ============ -->
+            <Field type="label" id="lblGeometry" fontColor="darkgray">
+                <Label>━━━ Heat Source Geometry ━━━</Label>
+            </Field>
+
+            <Field type="menu" id="gasHeatsFrom" defaultValue="bottom">
+                <Label>Gas heats tank from:</Label>
+                <List>
+                    <Option value="bottom">Bottom (indirect coil - typical)</Option>
+                    <Option value="top">Top</Option>
+                    <Option value="middle">Middle</Option>
+                    <Option value="throughout">Throughout (whole-tank circulation)</Option>
+                </List>
+            </Field>
+
+            <Field type="menu" id="electricHeatsFrom" defaultValue="middle">
+                <Label>Electric immersion heats tank from:</Label>
+                <List>
+                    <Option value="bottom">Bottom</Option>
+                    <Option value="middle">Middle (typical)</Option>
+                    <Option value="top">Top</Option>
+                    <Option value="throughout">Throughout</Option>
+                </List>
+            </Field>
+
+            <Field type="textfield" id="topSensorHeightPct" defaultValue="80">
+                <Label>Top sensor position (% of tank height):</Label>
+            </Field>
+            <Field type="textfield" id="bottomSensorHeightPct" defaultValue="20">
+                <Label>Bottom sensor position (% of tank height):</Label>
+            </Field>
+            <Field type="textfield" id="gasCutoffTemp" defaultValue="">
+                <Label>Gas heat source cutoff (°, optional):</Label>
+            </Field>
+            <Field type="textfield" id="electricCutoffTemp" defaultValue="">
+                <Label>Electric heat source cutoff (°, optional):</Label>
+            </Field>
+            <Field type="label" id="lblGeometryHint" fontColor="darkgray" fontSize="small">
+                <Label>Heat sources often have their own internal thermostats that cut out below the plugin's target temperature. Example: many UK immersion heaters cut out at 60-65°C even when called for. If you know your cutoff, enter it - the plugin will skip rate-fault checks when the relevant sensor exceeds it. Leave blank if unknown (the saturation guard still catches the obvious cases). Sensor heights are approximate (0% = bottom, 100% = top) — small errors don't matter.</Label>
+            </Field>
+
+            <!-- ============ SOLAR INPUT ============ -->
+            <Field type="label" id="lblSolar" fontColor="darkgray">
+                <Label>━━━ Solar Input (optional) ━━━</Label>
+            </Field>
+
+            <Field type="checkbox" id="solarEnabled" defaultValue="false">
+                <Label>Tank has a working solar heater</Label>
+            </Field>
+            <Field type="menu" id="solarSensorDevice" visibleBindingId="solarEnabled" visibleBindingValue="true">
+                <Label>Solar collector / flow sensor:</Label>
+                <List class="self" method="getSensorDevices" dynamicReload="true"/>
+                <CallbackMethod>onSensorDeviceChanged</CallbackMethod>
+            </Field>
+            <Field type="menu" id="solarSensorState" visibleBindingId="solarEnabled" visibleBindingValue="true">
+                <Label>Solar sensor state:</Label>
+                <List class="self" filter="solarSensorDevice" method="getDeviceStates" dynamicReload="true"/>
+            </Field>
+            <Field type="textfield" id="solarActiveMinTemp" defaultValue="40" visibleBindingId="solarEnabled" visibleBindingValue="true">
+                <Label>Solar active above (°):</Label>
+            </Field>
+            <Field type="label" id="lblSolarHint" fontColor="darkgray" fontSize="small" visibleBindingId="solarEnabled" visibleBindingValue="true">
+                <Label>When enabled, the plugin assumes solar may be contributing heat to the tank. Tank temperatures may rise without gas/electric being on, and rate-fault checks become more tolerant. If a solar sensor is set, "solar active" is true when that sensor exceeds the threshold — gives more accurate fault tolerance than just assuming solar is always possible.</Label>
+            </Field>
+
+            <!-- ============ FAULT TOLERANCE ============ -->
+            <Field type="label" id="lblFaultTol" fontColor="darkgray">
+                <Label>━━━ Fault Tolerance ━━━</Label>
+            </Field>
+
+            <Field type="checkbox" id="drawDetectionEnabled" defaultValue="true">
+                <Label>Detect hot water draw events (don't fault during use)</Label>
+            </Field>
+            <Field type="textfield" id="drawCoolingRate" defaultValue="0.3" visibleBindingId="drawDetectionEnabled" visibleBindingValue="true">
+                <Label>Cooling rate that indicates a draw (°/min):</Label>
+            </Field>
+            <Field type="textfield" id="drawSuspendMins" defaultValue="10" visibleBindingId="drawDetectionEnabled" visibleBindingValue="true">
+                <Label>Suspend fault check after draw (mins):</Label>
+            </Field>
+            <Field type="textfield" id="stratificationThreshold" defaultValue="15">
+                <Label>Stratification threshold (° top-bottom):</Label>
+            </Field>
+            <Field type="textfield" id="saturationGap" defaultValue="3">
+                <Label>Skip rate fault check when within (° of target):</Label>
+            </Field>
+            <Field type="label" id="lblFaultTolHint" fontColor="darkgray" fontSize="small">
+                <Label>Settings that prevent false-positive rate faults. Draws are detected by rapid cooling (somebody using hot water). Stratification (large top-bottom gap) means the tank is in a transient state where rate measurements are unreliable. Near-saturation means we're approaching target, where heat-up naturally slows.</Label>
+            </Field>
+
+            <!-- ============ COLOUR MAPPING ============ -->
+            <Field type="label" id="lblColourMap" fontColor="darkgray">
+                <Label>━━━ Colour Mapping (optional) ━━━</Label>
+            </Field>
+
+            <Field type="textfield" id="topColourRanges" defaultValue="" rows="4">
+                <Label>Top temp colour ranges:</Label>
+            </Field>
+            <Field type="textfield" id="bottomColourRanges" defaultValue="" rows="4">
+                <Label>Bottom temp colour ranges:</Label>
+            </Field>
+            <Field type="textfield" id="averageColourRanges" defaultValue="" rows="4">
+                <Label>Average temp colour ranges:</Label>
+            </Field>
+            <Field type="textfield" id="feedColourRanges" defaultValue="" rows="4">
+                <Label>Feed temp colour ranges:</Label>
+            </Field>
+            <Field type="textfield" id="solarColourRanges" defaultValue="" rows="4">
+                <Label>Solar temp colour ranges:</Label>
+            </Field>
+            <Field type="label" id="lblColourMapHint" fontColor="darkgray" fontSize="small">
+                <Label>One range per line (or comma-separated): min-max:colour. Example:
+0-59:blue
+60-65:yellow
+66-70:red
+Colour can be any text (a name or a hex code) - whatever your control page or dashboard expects. A value inside a range gets that range's colour; a value outside all ranges gets the colour of the nearest one. Leave blank to skip colour mapping for that sensor - the Int field is still populated. Each sensor also gets a plain integer state (e.g. topTempInt) alongside its existing decimal one, for easier use in conditions and dashboards.</Label>
+            </Field>
+
+            <!-- ============ BOOST ============ -->
+            <Field type="label" id="lblBoost" fontColor="darkgray">
+                <Label>━━━ Boost ━━━</Label>
+            </Field>
+
+            <Field type="textfield" id="boostDuration" defaultValue="60">
+                <Label>Default boost duration (mins):</Label>
+            </Field>
+            <Field type="checkbox" id="boostUseBothFuels" defaultValue="true">
+                <Label>Boost uses both fuels simultaneously</Label>
+            </Field>
+            <Field type="textfield" id="boostMaxDuration" defaultValue="360">
+                <Label>Max boost duration cap (mins):</Label>
+            </Field>
+
+            <!-- ============ PRESENCE ============ -->
+            <Field type="label" id="lblPresence" fontColor="darkgray">
+                <Label>━━━ Presence Heating ━━━</Label>
+            </Field>
+
+            <Field type="checkbox" id="presenceEnabled" defaultValue="false">
+                <Label>Enable presence-triggered heating</Label>
+            </Field>
+            <Field type="list" id="presenceDevices" rows="6" visibleBindingId="presenceEnabled" visibleBindingValue="true">
+                <Label>Presence switches:</Label>
+                <List class="self" method="getPresenceDeviceList" dynamicReload="true"/>
+            </Field>
+            <Field type="menu" id="presenceLogic" defaultValue="any" visibleBindingId="presenceEnabled" visibleBindingValue="true">
+                <Label>Trigger when:</Label>
+                <List>
+                    <Option value="any">ANY selected switch is off</Option>
+                    <Option value="all">ALL selected switches are off</Option>
+                </List>
+            </Field>
+            <Field type="checkbox" id="presenceAutoStopOnReturn" defaultValue="true" visibleBindingId="presenceEnabled" visibleBindingValue="true">
+                <Label>Stop heating when condition clears (even if target not reached)</Label>
+            </Field>
+
+            <!-- ============ SAVING SESSIONS ============ -->
+            <Field type="label" id="lblSaving" fontColor="darkgray">
+                <Label>━━━ Saving Sessions / Free Electricity ━━━</Label>
+            </Field>
+
+            <Field type="checkbox" id="savingSessionEnabled" defaultValue="false">
+                <Label>Enable saving session integration</Label>
+            </Field>
+            <Field type="menu" id="savingSessionDevice" visibleBindingId="savingSessionEnabled" visibleBindingValue="true">
+                <Label>Saving session device:</Label>
+                <List class="self" method="getBooleanStateDevices" dynamicReload="true"/>
+                <CallbackMethod>onSensorDeviceChanged</CallbackMethod>
+            </Field>
+            <Field type="menu" id="savingSessionState" visibleBindingId="savingSessionEnabled" visibleBindingValue="true">
+                <Label>Saving session active state:</Label>
+                <List class="self" filter="savingSessionDevice" method="getBooleanStates" dynamicReload="true"/>
+            </Field>
+            <Field type="menu" id="savingSessionMode" defaultValue="supplement" visibleBindingId="savingSessionEnabled" visibleBindingValue="true">
+                <Label>When session is active:</Label>
+                <List>
+                    <Option value="supplement">Mode 1: Add electric (gas unaffected)</Option>
+                    <Option value="replace">Mode 2: Electric replaces gas</Option>
+                </List>
+            </Field>
+            <Field type="label" id="lblSavingHint" fontColor="darkgray" fontSize="small" visibleBindingId="savingSessionEnabled" visibleBindingValue="true">
+                <Label>During a session, the tank heats up to the max safety cap (then stops with normal hysteresis). When the session ends, the normal schedule resumes from wherever it currently sits.</Label>
+            </Field>
+
+            <!-- ============ FAULT DETECTION ============ -->
+            <Field type="label" id="lblFault" fontColor="darkgray">
+                <Label>━━━ Fault Detection ━━━</Label>
+            </Field>
+
+            <Field type="checkbox" id="faultDetectionEnabled" defaultValue="true">
+                <Label>Enable fault detection</Label>
+            </Field>
+            <Field type="textfield" id="faultRateThresholdPct" defaultValue="30" visibleBindingId="faultDetectionEnabled" visibleBindingValue="true">
+                <Label>Fault below this % of learned rate:</Label>
+            </Field>
+            <Field type="textfield" id="faultMinExpectedRate" defaultValue="0.01" visibleBindingId="faultDetectionEnabled" visibleBindingValue="true">
+                <Label>Absolute floor (°/min):</Label>
+            </Field>
+            <Field type="textfield" id="faultDetectionWindow" defaultValue="15" visibleBindingId="faultDetectionEnabled" visibleBindingValue="true">
+                <Label>Detection window (mins):</Label>
+            </Field>
+            <Field type="checkbox" id="faultFallbackEnabled" defaultValue="true" visibleBindingId="faultDetectionEnabled" visibleBindingValue="true">
+                <Label>Automatically fall back to alternate fuel on fault</Label>
+            </Field>
+            <Field type="label" id="lblFaultHint" fontColor="darkgray" fontSize="small" visibleBindingId="faultDetectionEnabled" visibleBindingValue="true">
+                <Label>The fault threshold is self-calibrating: a fuel faults when its actual heat-up rate falls below this percentage of what the plugin has learned is normal for that fuel on this tank (e.g. 30% of a learned 0.02°/min rate = fault below 0.006°/min). This adapts to each tank's own physical performance instead of using one fixed number for every install. The absolute floor is a backstop minimum - whichever of the two thresholds (percentage-of-learned or floor) is higher is the one actually used, so a learned rate that's drifted unrealistically low still can't disable the check entirely. Fallback uses the alternate fuel regardless of its scheduled availability. The faulted fuel is excluded until the fault clears or is manually cleared.</Label>
+            </Field>
+
+            <Field type="checkbox" id="feedFaultEnabled" defaultValue="true" visibleBindingId="faultDetectionEnabled" visibleBindingValue="true">
+                <Label>Use feed sensor for fast gas fault detection</Label>
+            </Field>
+            <Field type="textfield" id="feedSettleMins" defaultValue="3" visibleBindingId="faultDetectionEnabled" visibleBindingValue="true">
+                <Label>Feed settle time (mins):</Label>
+            </Field>
+            <Field type="textfield" id="feedMinHotTemp" defaultValue="40" visibleBindingId="faultDetectionEnabled" visibleBindingValue="true">
+                <Label>Min feed temp when boiler firing (°):</Label>
+            </Field>
+            <Field type="textfield" id="feedMinRise" defaultValue="10" visibleBindingId="faultDetectionEnabled" visibleBindingValue="true">
+                <Label>Min feed temp rise (°):</Label>
+            </Field>
+            <Field type="label" id="lblFeedFaultHint" fontColor="darkgray" fontSize="small" visibleBindingId="faultDetectionEnabled" visibleBindingValue="true">
+                <Label>After settle time, the feed is considered firing if EITHER (a) it has reached the Min feed temp, OR (b) it has risen by at least Min feed temp rise from its baseline at gas-on. If neither condition is met after settle + 1 min observation, fault triggers. This handles slow heat-ups (where (a) isn't reached but (b) is) without false positives.</Label>
+            </Field>
+
+            <Field type="textfield" id="sensorValueStuckMins" defaultValue="60" visibleBindingId="faultDetectionEnabled" visibleBindingValue="true">
+                <Label>Sensor value stuck threshold (mins):</Label>
+            </Field>
+            <Field type="label" id="lblStuckHint" fontColor="darkgray" fontSize="small" visibleBindingId="faultDetectionEnabled" visibleBindingValue="true">
+                <Label>If any sensor's value hasn't changed at all over this period, raise a fault (sensor reporting in but stuck). Set to 0 to disable.</Label>
+            </Field>
+
+            <!-- ============ OPERATIONAL ============ -->
+            <Field type="label" id="lblOps" fontColor="darkgray">
+                <Label>━━━ Operational ━━━</Label>
+            </Field>
+
+            <Field type="textfield" id="tickIntervalSecs" defaultValue="30">
+                <Label>Evaluation interval (secs):</Label>
+            </Field>
+            <Field type="textfield" id="maxContinuousHeatMins" defaultValue="240">
+                <Label>Max continuous heat time (mins, 0 = disabled):</Label>
+            </Field>
+            <Field type="menu" id="logLevel" defaultValue="basic">
+                <Label>Log level:</Label>
+                <List>
+                    <Option value="none">None</Option>
+                    <Option value="basic">Basic</Option>
+                    <Option value="detailed">Detailed</Option>
+                    <Option value="debug">Debug</Option>
+                </List>
+            </Field>
+
+        </ConfigUI>
+
+        <States>
+            <State id="topTemp">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Top Temperature</TriggerLabel>
+                <ControlPageLabel>Top Temperature</ControlPageLabel>
+            </State>
+            <State id="topTempInt">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Top Temperature (Integer)</TriggerLabel>
+                <ControlPageLabel>Top Temperature (Integer)</ControlPageLabel>
+            </State>
+            <State id="topBgColour">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Top Temperature Colour</TriggerLabel>
+                <ControlPageLabel>Top Temperature Colour</ControlPageLabel>
+            </State>
+            <State id="bottomTemp">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Bottom Temperature</TriggerLabel>
+                <ControlPageLabel>Bottom Temperature</ControlPageLabel>
+            </State>
+            <State id="bottomTempInt">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Bottom Temperature (Integer)</TriggerLabel>
+                <ControlPageLabel>Bottom Temperature (Integer)</ControlPageLabel>
+            </State>
+            <State id="bottomBgColour">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Bottom Temperature Colour</TriggerLabel>
+                <ControlPageLabel>Bottom Temperature Colour</ControlPageLabel>
+            </State>
+            <State id="averageTemp">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Average Temperature</TriggerLabel>
+                <ControlPageLabel>Average Temperature</ControlPageLabel>
+            </State>
+            <State id="averageTempInt">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Average Temperature (Integer)</TriggerLabel>
+                <ControlPageLabel>Average Temperature (Integer)</ControlPageLabel>
+            </State>
+            <State id="averageBgColour">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Average Temperature Colour</TriggerLabel>
+                <ControlPageLabel>Average Temperature Colour</ControlPageLabel>
+            </State>
+            <State id="feedTemp">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Feed Temperature</TriggerLabel>
+                <ControlPageLabel>Feed Temperature</ControlPageLabel>
+            </State>
+            <State id="feedTempInt">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Feed Temperature (Integer)</TriggerLabel>
+                <ControlPageLabel>Feed Temperature (Integer)</ControlPageLabel>
+            </State>
+            <State id="feedBgColour">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Feed Temperature Colour</TriggerLabel>
+                <ControlPageLabel>Feed Temperature Colour</ControlPageLabel>
+            </State>
+            <State id="feedHeatingDetected">
+                <ValueType boolType="YesNo">Boolean</ValueType>
+                <TriggerLabel>Feed Heating Detected</TriggerLabel>
+                <ControlPageLabel>Feed Heating Detected</ControlPageLabel>
+            </State>
+            <State id="activeFuel">
+                <ValueType>
+                    <List>
+                        <Option value="gas">Gas</Option>
+                        <Option value="electric">Electric</Option>
+                        <Option value="both">Both</Option>
+                        <Option value="none">None</Option>
+                    </List>
+                </ValueType>
+                <TriggerLabel>Active Fuel</TriggerLabel>
+                <ControlPageLabel>Active Fuel</ControlPageLabel>
+            </State>
+            <State id="scheduledFuel">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Scheduled Fuel</TriggerLabel>
+                <ControlPageLabel>Scheduled Fuel</ControlPageLabel>
+            </State>
+            <State id="heatingState">
+                <ValueType>
+                    <List>
+                        <Option value="idle">Idle</Option>
+                        <Option value="heating">Heating</Option>
+                        <Option value="boosting">Boosting</Option>
+                        <Option value="presence_heating">Presence Heating</Option>
+                        <Option value="saving_session">Saving Session</Option>
+                        <Option value="disabled">Disabled</Option>
+                        <Option value="fault">Fault</Option>
+                    </List>
+                </ValueType>
+                <TriggerLabel>Heating State</TriggerLabel>
+                <ControlPageLabel>Heating State</ControlPageLabel>
+            </State>
+            <State id="heatingReason">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Heating Reason</TriggerLabel>
+                <ControlPageLabel>Heating Reason</ControlPageLabel>
+            </State>
+            <State id="boostActive">
+                <ValueType boolType="YesNo">Boolean</ValueType>
+                <TriggerLabel>Boost Active</TriggerLabel>
+                <ControlPageLabel>Boost Active</ControlPageLabel>
+            </State>
+            <State id="boostEndsAt">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Boost Ends At</TriggerLabel>
+                <ControlPageLabel>Boost Ends At</ControlPageLabel>
+            </State>
+            <State id="boostRemainingSecs">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Boost Remaining (secs)</TriggerLabel>
+                <ControlPageLabel>Boost Remaining (secs)</ControlPageLabel>
+            </State>
+            <State id="estimatedMinsToTarget">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Estimated Mins To Target</TriggerLabel>
+                <ControlPageLabel>Estimated Mins To Target</ControlPageLabel>
+            </State>
+            <State id="estimatedTargetTime">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Estimated Target Time</TriggerLabel>
+                <ControlPageLabel>Estimated Target Time</ControlPageLabel>
+            </State>
+            <State id="heatRateGas">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Heat Rate (Gas)</TriggerLabel>
+                <ControlPageLabel>Heat Rate (Gas)</ControlPageLabel>
+            </State>
+            <State id="heatRateElectric">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Heat Rate (Electric)</TriggerLabel>
+                <ControlPageLabel>Heat Rate (Electric)</ControlPageLabel>
+            </State>
+            <State id="heatRateBoth">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Heat Rate (Both)</TriggerLabel>
+                <ControlPageLabel>Heat Rate (Both)</ControlPageLabel>
+            </State>
+            <State id="heatRateLoss">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Heat Loss Rate (°/min)</TriggerLabel>
+                <ControlPageLabel>Heat Loss Rate (°/min)</ControlPageLabel>
+            </State>
+            <State id="heatRateLossSamples">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Heat Loss Samples</TriggerLabel>
+                <ControlPageLabel>Heat Loss Samples</ControlPageLabel>
+            </State>
+            <State id="solarActive">
+                <ValueType boolType="YesNo">Boolean</ValueType>
+                <TriggerLabel>Solar Active</TriggerLabel>
+                <ControlPageLabel>Solar Active</ControlPageLabel>
+            </State>
+            <State id="solarTemp">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Solar Sensor Temp</TriggerLabel>
+                <ControlPageLabel>Solar Sensor Temp</ControlPageLabel>
+            </State>
+            <State id="solarTempInt">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Solar Sensor Temp (Integer)</TriggerLabel>
+                <ControlPageLabel>Solar Sensor Temp (Integer)</ControlPageLabel>
+            </State>
+            <State id="solarBgColour">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Solar Sensor Temp Colour</TriggerLabel>
+                <ControlPageLabel>Solar Sensor Temp Colour</ControlPageLabel>
+            </State>
+            <State id="drawEventActive">
+                <ValueType boolType="YesNo">Boolean</ValueType>
+                <TriggerLabel>Hot Water Draw Active</TriggerLabel>
+                <ControlPageLabel>Hot Water Draw Active</ControlPageLabel>
+            </State>
+            <State id="drawEventLastAt">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Draw Event At</TriggerLabel>
+                <ControlPageLabel>Last Draw Event At</ControlPageLabel>
+            </State>
+            <State id="legionellaLastAt">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Legionella Cycle At</TriggerLabel>
+                <ControlPageLabel>Last Legionella Cycle At</ControlPageLabel>
+            </State>
+            <State id="legionellaDaysSince">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Days Since Legionella Cycle</TriggerLabel>
+                <ControlPageLabel>Days Since Legionella Cycle</ControlPageLabel>
+            </State>
+            <State id="legionellaCycleInProgress">
+                <ValueType boolType="YesNo">Boolean</ValueType>
+                <TriggerLabel>Legionella Cycle In Progress</TriggerLabel>
+                <ControlPageLabel>Legionella Cycle In Progress</ControlPageLabel>
+            </State>
+            <State id="sleepActive">
+                <ValueType boolType="YesNo">Boolean</ValueType>
+                <TriggerLabel>Sleep Active</TriggerLabel>
+                <ControlPageLabel>Sleep Active</ControlPageLabel>
+            </State>
+            <State id="sleepSource">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Sleep Source</TriggerLabel>
+                <ControlPageLabel>Sleep Source (gas/electric/both)</ControlPageLabel>
+            </State>
+            <State id="sleepEndsAt">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Sleep Ends At</TriggerLabel>
+                <ControlPageLabel>Sleep Ends At</ControlPageLabel>
+            </State>
+            <State id="heatRateGasSamples">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Gas Heat Rate Samples</TriggerLabel>
+                <ControlPageLabel>Gas Heat Rate Samples</ControlPageLabel>
+            </State>
+            <State id="heatRateElectricSamples">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Electric Heat Rate Samples</TriggerLabel>
+                <ControlPageLabel>Electric Heat Rate Samples</ControlPageLabel>
+            </State>
+            <State id="heatRateBothSamples">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Both Heat Rate Samples</TriggerLabel>
+                <ControlPageLabel>Both Heat Rate Samples</ControlPageLabel>
+            </State>
+            <State id="lastHeatStarted">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Heat Started</TriggerLabel>
+                <ControlPageLabel>Last Heat Started</ControlPageLabel>
+            </State>
+            <State id="lastHeatStopped">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Heat Stopped</TriggerLabel>
+                <ControlPageLabel>Last Heat Stopped</ControlPageLabel>
+            </State>
+            <State id="resolvedTargetTemp">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Resolved Target Temp</TriggerLabel>
+                <ControlPageLabel>Resolved Target Temp</ControlPageLabel>
+            </State>
+            <State id="resolvedMinimumUpperTemp">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Resolved Minimum Upper Temp</TriggerLabel>
+                <ControlPageLabel>Resolved Minimum Upper Temp</ControlPageLabel>
+            </State>
+            <State id="resolvedMinimumLowerTemp">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Resolved Minimum Lower Temp</TriggerLabel>
+                <ControlPageLabel>Resolved Minimum Lower Temp</ControlPageLabel>
+            </State>
+            <State id="resolvedMaxSafetyTemp">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Resolved Max Safety Temp</TriggerLabel>
+                <ControlPageLabel>Resolved Max Safety Temp</ControlPageLabel>
+            </State>
+            <State id="faultActive">
+                <ValueType boolType="YesNo">Boolean</ValueType>
+                <TriggerLabel>Fault Active</TriggerLabel>
+                <ControlPageLabel>Fault Active</ControlPageLabel>
+            </State>
+            <State id="faultReason">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Fault Reason</TriggerLabel>
+                <ControlPageLabel>Fault Reason</ControlPageLabel>
+            </State>
+            <State id="faultedFuel">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Faulted Fuel</TriggerLabel>
+                <ControlPageLabel>Faulted Fuel</ControlPageLabel>
+            </State>
+            <State id="drawEventDetected">
+                <ValueType boolType="YesNo">Boolean</ValueType>
+                <TriggerLabel>Draw Event Detected</TriggerLabel>
+                <ControlPageLabel>Draw Event Detected</ControlPageLabel>
+            </State>
+            <State id="forcedFuel">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Forced Fuel</TriggerLabel>
+                <ControlPageLabel>Forced Fuel</ControlPageLabel>
+            </State>
+            <State id="forcedFuelEndsAt">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Forced Fuel Ends At</TriggerLabel>
+                <ControlPageLabel>Forced Fuel Ends At</ControlPageLabel>
+            </State>
+            <State id="presenceActive">
+                <ValueType boolType="YesNo">Boolean</ValueType>
+                <TriggerLabel>Presence Trigger Active</TriggerLabel>
+                <ControlPageLabel>Presence Trigger Active</ControlPageLabel>
+            </State>
+            <State id="savingSessionActive">
+                <ValueType boolType="YesNo">Boolean</ValueType>
+                <TriggerLabel>Saving Session Active</TriggerLabel>
+                <ControlPageLabel>Saving Session Active</ControlPageLabel>
+            </State>
+            <State id="savingSessionMode">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Saving Session Mode</TriggerLabel>
+                <ControlPageLabel>Saving Session Mode</ControlPageLabel>
+            </State>
+            <State id="statusDisplay">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Status Display</TriggerLabel>
+                <ControlPageLabel>Status Display</ControlPageLabel>
+            </State>
+        </States>
+        <UiDisplayStateId>statusDisplay</UiDisplayStateId>
+    </Device>
+
+    <Device type="relay" id="heatingZone">
+        <Name>Heating Zone</Name>
+        <ConfigUI>
+
+            <!-- ============ TRVs ============ -->
+            <Field type="label" id="lblTrvs" fontColor="darkgray">
+                <Label>━━━ TRVs / Thermostats ━━━</Label>
+            </Field>
+
+            <Field type="list" id="trvDevices" rows="8">
+                <Label>TRVs in this zone:</Label>
+                <List class="self" method="getThermostatDevices" dynamicReload="true"/>
+            </Field>
+            <Field type="textfield" id="trvHysteresis" defaultValue="0.5">
+                <Label>TRV hysteresis (°):</Label>
+            </Field>
+            <Field type="label" id="lblTrvHint" fontColor="darkgray" fontSize="small">
+                <Label>A TRV is considered to be calling for heat when its operating mode is not Off/Cool and its heat setpoint is above the current temperature. Hysteresis: starts calling when temp drops more than X° below setpoint, stops at setpoint. Disabled TRVs are skipped.</Label>
+            </Field>
+
+            <!-- ============ HEATING OUTPUT ============ -->
+            <Field type="label" id="lblOutput" fontColor="darkgray">
+                <Label>━━━ Heating Output ━━━</Label>
+            </Field>
+
+            <Field type="menu" id="heatingRelayDevice">
+                <Label>Heating relay device:</Label>
+                <List class="indigo.devices" filter="indigo.relay"/>
+            </Field>
+            <Field type="label" id="lblOutputHint" fontColor="darkgray" fontSize="small">
+                <Label>The relay is turned on when any TRV in this zone is calling for heat, and off when none are.</Label>
+            </Field>
+
+            <!-- ============ FEED SENSOR (FAULT DETECTION) ============ -->
+            <Field type="label" id="lblFeed" fontColor="darkgray">
+                <Label>━━━ Boiler Feed Monitoring (optional) ━━━</Label>
+            </Field>
+
+            <Field type="menu" id="feedSensorDevice">
+                <Label>Feed sensor device:</Label>
+                <List class="self" filter="" method="getSensorDevices" dynamicReload="true"/>
+                <CallbackMethod>onSensorDeviceChanged</CallbackMethod>
+            </Field>
+            <Field type="menu" id="feedSensorState">
+                <Label>Feed sensor state:</Label>
+                <List class="self" filter="feedSensorDevice" method="getDeviceStates" dynamicReload="true"/>
+            </Field>
+            <Field type="label" id="lblFeedHint" fontColor="darkgray" fontSize="small">
+                <Label>Optional. Pick the sensor on the boiler's hot water flow. If set, the plugin can detect when the boiler fails to fire after a heat call.</Label>
+            </Field>
+
+            <!-- ============ FAULT DETECTION ============ -->
+            <Field type="label" id="lblFault" fontColor="darkgray">
+                <Label>━━━ Fault Detection ━━━</Label>
+            </Field>
+
+            <Field type="checkbox" id="faultDetectionEnabled" defaultValue="true">
+                <Label>Enable fault detection</Label>
+            </Field>
+            <Field type="textfield" id="feedSettleMins" defaultValue="5" visibleBindingId="faultDetectionEnabled" visibleBindingValue="true">
+                <Label>Feed settle time (mins):</Label>
+            </Field>
+            <Field type="textfield" id="feedMinHotTemp" defaultValue="40" visibleBindingId="faultDetectionEnabled" visibleBindingValue="true">
+                <Label>Min feed temp when boiler firing (°):</Label>
+            </Field>
+            <Field type="label" id="lblFaultHint" fontColor="darkgray" fontSize="small" visibleBindingId="faultDetectionEnabled" visibleBindingValue="true">
+                <Label>After heat has been called for the settle time, the feed pipe should be above this temperature. If not, the boiler probably isn't firing.</Label>
+            </Field>
+
+            <!-- ============ OPERATIONAL ============ -->
+            <Field type="label" id="lblOps" fontColor="darkgray">
+                <Label>━━━ Operational ━━━</Label>
+            </Field>
+
+            <Field type="textfield" id="tickIntervalSecs" defaultValue="30">
+                <Label>Evaluation interval (secs):</Label>
+            </Field>
+            <Field type="textfield" id="maxContinuousHeatMins" defaultValue="240">
+                <Label>Max continuous heat time (mins, 0 = disabled):</Label>
+            </Field>
+            <Field type="menu" id="logLevel" defaultValue="basic">
+                <Label>Log level:</Label>
+                <List>
+                    <Option value="none">None</Option>
+                    <Option value="basic">Basic</Option>
+                    <Option value="detailed">Detailed</Option>
+                    <Option value="debug">Debug</Option>
+                </List>
+            </Field>
+
+        </ConfigUI>
+
+        <States>
+            <State id="callingForHeatCount">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Calling For Heat Count</TriggerLabel>
+                <ControlPageLabel>Calling For Heat Count</ControlPageLabel>
+            </State>
+            <State id="totalTrvCount">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Total TRV Count</TriggerLabel>
+                <ControlPageLabel>Total TRV Count</ControlPageLabel>
+            </State>
+            <State id="activeTrvCount">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Active TRV Count</TriggerLabel>
+                <ControlPageLabel>Active TRV Count</ControlPageLabel>
+            </State>
+            <State id="callingTrvs">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Calling TRVs</TriggerLabel>
+                <ControlPageLabel>Calling TRVs</ControlPageLabel>
+            </State>
+            <State id="coldestTrvName">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Coldest TRV Name</TriggerLabel>
+                <ControlPageLabel>Coldest TRV Name</ControlPageLabel>
+            </State>
+            <State id="coldestTrvDelta">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Coldest TRV Delta</TriggerLabel>
+                <ControlPageLabel>Coldest TRV Delta</ControlPageLabel>
+            </State>
+            <State id="heatingActive">
+                <ValueType boolType="YesNo">Boolean</ValueType>
+                <TriggerLabel>Heating Active</TriggerLabel>
+                <ControlPageLabel>Heating Active</ControlPageLabel>
+            </State>
+            <State id="heatingState">
+                <ValueType>
+                    <List>
+                        <Option value="idle">Idle</Option>
+                        <Option value="heating">Heating</Option>
+                        <Option value="forced_on">Forced On</Option>
+                        <Option value="forced_off">Forced Off</Option>
+                        <Option value="disabled">Disabled</Option>
+                        <Option value="fault">Fault</Option>
+                    </List>
+                </ValueType>
+                <TriggerLabel>Heating State</TriggerLabel>
+                <ControlPageLabel>Heating State</ControlPageLabel>
+            </State>
+            <State id="heatingReason">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Heating Reason</TriggerLabel>
+                <ControlPageLabel>Heating Reason</ControlPageLabel>
+            </State>
+            <State id="lastHeatingStarted">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Heating Started</TriggerLabel>
+                <ControlPageLabel>Last Heating Started</ControlPageLabel>
+            </State>
+            <State id="lastHeatingStopped">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Last Heating Stopped</TriggerLabel>
+                <ControlPageLabel>Last Heating Stopped</ControlPageLabel>
+            </State>
+            <State id="feedTemp">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Feed Temperature</TriggerLabel>
+                <ControlPageLabel>Feed Temperature</ControlPageLabel>
+            </State>
+            <State id="faultActive">
+                <ValueType boolType="YesNo">Boolean</ValueType>
+                <TriggerLabel>Fault Active</TriggerLabel>
+                <ControlPageLabel>Fault Active</ControlPageLabel>
+            </State>
+            <State id="faultReason">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Fault Reason</TriggerLabel>
+                <ControlPageLabel>Fault Reason</ControlPageLabel>
+            </State>
+            <State id="forcedState">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Forced State</TriggerLabel>
+                <ControlPageLabel>Forced State</ControlPageLabel>
+            </State>
+            <State id="forcedEndsAt">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Forced Ends At</TriggerLabel>
+                <ControlPageLabel>Forced Ends At</ControlPageLabel>
+            </State>
+            <State id="sleepActive">
+                <ValueType boolType="YesNo">Boolean</ValueType>
+                <TriggerLabel>Sleep Active</TriggerLabel>
+                <ControlPageLabel>Sleep Active</ControlPageLabel>
+            </State>
+            <State id="sleepEndsAt">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Sleep Ends At</TriggerLabel>
+                <ControlPageLabel>Sleep Ends At</ControlPageLabel>
+            </State>
+            <State id="statusDisplay">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Status Display</TriggerLabel>
+                <ControlPageLabel>Status Display</ControlPageLabel>
+            </State>
+        </States>
+        <UiDisplayStateId>statusDisplay</UiDisplayStateId>
+    </Device>
+
+    <Device type="thermostat" id="roomClimate">
+        <Name>Room Climate</Name>
+        <ConfigUI>
+
+            <SupportsHeatSetpoint>True</SupportsHeatSetpoint>
+            <SupportsCoolSetpoint>True</SupportsCoolSetpoint>
+            <SupportsHvacOperationMode>True</SupportsHvacOperationMode>
+            <SupportsHvacFanMode>False</SupportsHvacFanMode>
+            <NumTemperatureInputs>1</NumTemperatureInputs>
+            <NumHumidityInputs>0</NumHumidityInputs>
+
+            <!-- ============ ROOM TEMPERATURE SOURCE ============ -->
+            <Field type="label" id="lblTemp" fontColor="darkgray">
+                <Label>━━━ Room Temperature Source ━━━</Label>
+            </Field>
+
+            <Field type="menu" id="roomSensorDevice">
+                <Label>Room sensor device:</Label>
+                <List class="self" method="getSensorDevices" dynamicReload="true"/>
+                <CallbackMethod>onSensorDeviceChanged</CallbackMethod>
+            </Field>
+            <Field type="menu" id="roomSensorState">
+                <Label>Room sensor state:</Label>
+                <List class="self" filter="roomSensorDevice" method="getDeviceStates" dynamicReload="true"/>
+            </Field>
+
+            <!-- ============ HEATING COMPONENTS ============ -->
+            <Field type="label" id="lblHeating" fontColor="darkgray">
+                <Label>━━━ Heating Components ━━━</Label>
+            </Field>
+
+            <Field type="list" id="heatingThermostats" rows="6">
+                <Label>Heating thermostats / TRVs:</Label>
+                <List class="self" method="getThermostatDevices" dynamicReload="true"/>
+            </Field>
+            <Field type="list" id="heatingRelays" rows="4">
+                <Label>Heating relays:</Label>
+                <List class="indigo.devices" filter="indigo.relay"/>
+            </Field>
+
+            <!-- ============ COOLING COMPONENTS ============ -->
+            <Field type="label" id="lblCooling" fontColor="darkgray">
+                <Label>━━━ Cooling Components ━━━</Label>
+            </Field>
+
+            <Field type="list" id="coolingThermostats" rows="4">
+                <Label>Cooling thermostats:</Label>
+                <List class="self" method="getThermostatDevices" dynamicReload="true"/>
+            </Field>
+            <Field type="list" id="coolingRelays" rows="4">
+                <Label>Cooling relays (AC, fans):</Label>
+                <List class="indigo.devices" filter="indigo.relay"/>
+            </Field>
+
+            <!-- ============ SETPOINT BEHAVIOUR ============ -->
+            <Field type="label" id="lblSetpoints" fontColor="darkgray">
+                <Label>━━━ Setpoint Behaviour ━━━</Label>
+            </Field>
+
+            <Field type="textfield" id="heatSetpointDefault" defaultValue="20">
+                <Label>Default heat setpoint:</Label>
+            </Field>
+            <Field type="textfield" id="coolSetpointDefault" defaultValue="24">
+                <Label>Default cool setpoint:</Label>
+            </Field>
+            <Field type="textfield" id="setpointDeadband" defaultValue="2">
+                <Label>Min gap between heat &amp; cool (Auto mode):</Label>
+            </Field>
+            <Field type="textfield" id="hysteresis" defaultValue="0.5">
+                <Label>Hysteresis (°):</Label>
+            </Field>
+
+            <!-- ============ TRV CONTROL ============ -->
+            <Field type="label" id="lblTrv" fontColor="darkgray">
+                <Label>━━━ TRV Control Strategy ━━━</Label>
+            </Field>
+
+            <Field type="menu" id="trvControlMode" defaultValue="passthrough">
+                <Label>TRV control strategy:</Label>
+                <List>
+                    <Option value="passthrough">Pass-through: set TRV setpoint to room setpoint, trust its internal control</Option>
+                    <Option value="forcedrive">Force-drive: control TRV based on room sensor (push to max/min)</Option>
+                </List>
+            </Field>
+            <Field type="textfield" id="trvForceMaxSetpoint" defaultValue="28" visibleBindingId="trvControlMode" visibleBindingValue="forcedrive">
+                <Label>Force-drive max setpoint:</Label>
+            </Field>
+            <Field type="textfield" id="trvForceMinSetpoint" defaultValue="5" visibleBindingId="trvControlMode" visibleBindingValue="forcedrive">
+                <Label>Force-drive min setpoint:</Label>
+            </Field>
+            <Field type="label" id="lblTrvHint" fontColor="darkgray" fontSize="small">
+                <Label>Force-drive overrides the TRV's internal thermostat, using only the room sensor reading to decide when to call for heat. Useful when the TRV's built-in sensor reads differently to the room's actual temperature. The TRV will also be forced into Heat mode while needed.</Label>
+            </Field>
+
+            <Field type="checkbox" id="forceOppositeOff" defaultValue="true">
+                <Label>Force opposite-mode components off when heating/cooling</Label>
+            </Field>
+            <Field type="label" id="lblOppositeHint" fontColor="darkgray" fontSize="small">
+                <Label>When the room wants heat, cooling components are forced off (and vice versa). Disable if you have fan-only AC or similar that should keep running.</Label>
+            </Field>
+
+            <!-- ============ ADDITIONAL SENSORS ============ -->
+            <Field type="label" id="lblExtraSensors" fontColor="darkgray">
+                <Label>━━━ Additional Sensors (optional) ━━━</Label>
+            </Field>
+
+            <!-- Window sensors -->
+            <Field type="list" id="windowSensors" rows="4">
+                <Label>Window/door sensors:</Label>
+                <List class="self" method="getOnOffDevices" dynamicReload="true"/>
+            </Field>
+            <Field type="checkbox" id="pauseHeatOnOpenWindow" defaultValue="true">
+                <Label>Pause heating when a window is open</Label>
+            </Field>
+            <Field type="checkbox" id="pauseCoolOnOpenWindow" defaultValue="false">
+                <Label>Pause cooling when a window is open</Label>
+            </Field>
+            <Field type="textfield" id="windowOpenDelaySecs" defaultValue="30">
+                <Label>Window-open delay (secs):</Label>
+            </Field>
+            <Field type="label" id="lblWindowHint" fontColor="darkgray" fontSize="small">
+                <Label>Pick any contact / open-closed devices that detect window or door state. A window is considered "open" when its onState is True. The delay prevents reacting to a brief opening (e.g. someone walking through). When any window is open and pausing applies, components are driven to off until all windows are closed again.</Label>
+            </Field>
+
+            <!-- Door sensors -->
+            <Field type="list" id="doorSensors" rows="4">
+                <Label>Door sensors:</Label>
+                <List class="self" method="getOnOffDevices" dynamicReload="true"/>
+            </Field>
+            <Field type="checkbox" id="pauseHeatOnOpenDoor" defaultValue="false">
+                <Label>Pause heating when a door is open</Label>
+            </Field>
+            <Field type="checkbox" id="pauseCoolOnOpenDoor" defaultValue="false">
+                <Label>Pause cooling when a door is open</Label>
+            </Field>
+            <Field type="textfield" id="doorOpenDelaySecs" defaultValue="60">
+                <Label>Door-open delay (secs):</Label>
+            </Field>
+            <Field type="label" id="lblDoorHint" fontColor="darkgray" fontSize="small">
+                <Label>Doors are tracked separately from windows. By default the plugin only records door state (for later use in learning - closed doors mean the room retains heat better). Enable pausing if a door opens to outside or to an unheated space. Default delay is longer than windows since doors are opened more transiently.</Label>
+            </Field>
+
+            <!-- Humidity sensor -->
+            <Field type="menu" id="humiditySensorDevice">
+                <Label>Humidity sensor device:</Label>
+                <List class="self" method="getSensorDevices" dynamicReload="true"/>
+                <CallbackMethod>onSensorDeviceChanged</CallbackMethod>
+            </Field>
+            <Field type="menu" id="humiditySensorState">
+                <Label>Humidity sensor state:</Label>
+                <List class="self" filter="humiditySensorDevice" method="getDeviceStates" dynamicReload="true"/>
+            </Field>
+            <Field type="label" id="lblHumidityHint" fontColor="darkgray" fontSize="small">
+                <Label>Optional. The plugin will read and display humidity alongside temperature. No control of humidifiers/dehumidifiers yet — that's planned for a future version.</Label>
+            </Field>
+
+            <!-- Outdoor temperature -->
+            <Field type="menu" id="outdoorSensorDevice">
+                <Label>Outdoor temperature device:</Label>
+                <List class="self" method="getSensorDevices" dynamicReload="true"/>
+                <CallbackMethod>onSensorDeviceChanged</CallbackMethod>
+            </Field>
+            <Field type="menu" id="outdoorSensorState">
+                <Label>Outdoor temperature state:</Label>
+                <List class="self" filter="outdoorSensorDevice" method="getDeviceStates" dynamicReload="true"/>
+            </Field>
+            <Field type="label" id="lblOutdoorHint" fontColor="darkgray" fontSize="small">
+                <Label>Optional. Displayed alongside room temperature and logged with state snapshots. Used in future learning/predictive features to model how outside conditions affect room warm-up speed.</Label>
+            </Field>
+
+            <!-- ============ MANUAL OVERRIDE ============ -->
+            <Field type="label" id="lblOverride" fontColor="darkgray">
+                <Label>━━━ Manual Override ━━━</Label>
+            </Field>
+
+            <Field type="checkbox" id="respectManualChanges" defaultValue="true">
+                <Label>Respect manual changes to component devices</Label>
+            </Field>
+            <Field type="textfield" id="manualOverrideDurationMins" defaultValue="30" visibleBindingId="respectManualChanges" visibleBindingValue="true">
+                <Label>Manual override duration (mins):</Label>
+            </Field>
+            <Field type="label" id="lblOverrideHint" fontColor="darkgray" fontSize="small" visibleBindingId="respectManualChanges" visibleBindingValue="true">
+                <Label>When a user manually changes a component (e.g. adjusts a TRV directly), the Room Climate backs off and doesn't fight for this long. Resumes orchestration automatically after the timeout, or use the Clear Manual Override action.</Label>
+            </Field>
+
+            <!-- ============ OPERATIONAL ============ -->
+            <Field type="label" id="lblOps" fontColor="darkgray">
+                <Label>━━━ Operational ━━━</Label>
+            </Field>
+
+            <Field type="textfield" id="tickIntervalSecs" defaultValue="30">
+                <Label>Evaluation interval (secs):</Label>
+            </Field>
+            <Field type="menu" id="logLevel" defaultValue="basic">
+                <Label>Log level:</Label>
+                <List>
+                    <Option value="none">None</Option>
+                    <Option value="basic">Basic</Option>
+                    <Option value="detailed">Detailed</Option>
+                    <Option value="debug">Debug</Option>
+                </List>
+            </Field>
+
+        </ConfigUI>
+
+        <States>
+            <State id="componentHeatingCount">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Heating Components Active</TriggerLabel>
+                <ControlPageLabel>Heating Components Active</ControlPageLabel>
+            </State>
+            <State id="componentCoolingCount">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Cooling Components Active</TriggerLabel>
+                <ControlPageLabel>Cooling Components Active</ControlPageLabel>
+            </State>
+            <State id="totalComponents">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Total Components</TriggerLabel>
+                <ControlPageLabel>Total Components</ControlPageLabel>
+            </State>
+            <State id="manualOverrideActive">
+                <ValueType boolType="YesNo">Boolean</ValueType>
+                <TriggerLabel>Manual Override Active</TriggerLabel>
+                <ControlPageLabel>Manual Override Active</ControlPageLabel>
+            </State>
+            <State id="manualOverrideUntil">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Manual Override Until</TriggerLabel>
+                <ControlPageLabel>Manual Override Until</ControlPageLabel>
+            </State>
+            <State id="manualOverrideReason">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Manual Override Reason</TriggerLabel>
+                <ControlPageLabel>Manual Override Reason</ControlPageLabel>
+            </State>
+            <State id="roomTempLastRead">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Room Temp Last Read</TriggerLabel>
+                <ControlPageLabel>Room Temp Last Read</ControlPageLabel>
+            </State>
+            <State id="effectiveMode">
+                <ValueType>
+                    <List>
+                        <Option value="off">Off</Option>
+                        <Option value="idle">Idle</Option>
+                        <Option value="heating">Heating</Option>
+                        <Option value="cooling">Cooling</Option>
+                        <Option value="manual_override">Manual Override</Option>
+                    </List>
+                </ValueType>
+                <TriggerLabel>Effective Mode</TriggerLabel>
+                <ControlPageLabel>Effective Mode</ControlPageLabel>
+            </State>
+            <State id="effectiveReason">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Effective Reason</TriggerLabel>
+                <ControlPageLabel>Effective Reason</ControlPageLabel>
+            </State>
+            <State id="windowOpen">
+                <ValueType boolType="YesNo">Boolean</ValueType>
+                <TriggerLabel>Window Open</TriggerLabel>
+                <ControlPageLabel>Window Open</ControlPageLabel>
+            </State>
+            <State id="windowOpenCount">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Open Window Count</TriggerLabel>
+                <ControlPageLabel>Open Window Count</ControlPageLabel>
+            </State>
+            <State id="windowOpenNames">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Open Window Names</TriggerLabel>
+                <ControlPageLabel>Open Window Names</ControlPageLabel>
+            </State>
+            <State id="doorOpen">
+                <ValueType boolType="YesNo">Boolean</ValueType>
+                <TriggerLabel>Door Open</TriggerLabel>
+                <ControlPageLabel>Door Open</ControlPageLabel>
+            </State>
+            <State id="doorOpenCount">
+                <ValueType>Integer</ValueType>
+                <TriggerLabel>Open Door Count</TriggerLabel>
+                <ControlPageLabel>Open Door Count</ControlPageLabel>
+            </State>
+            <State id="doorOpenNames">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Open Door Names</TriggerLabel>
+                <ControlPageLabel>Open Door Names</ControlPageLabel>
+            </State>
+            <State id="humidity">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Humidity</TriggerLabel>
+                <ControlPageLabel>Humidity</ControlPageLabel>
+            </State>
+            <State id="outdoorTemp">
+                <ValueType>Number</ValueType>
+                <TriggerLabel>Outdoor Temperature</TriggerLabel>
+                <ControlPageLabel>Outdoor Temperature</ControlPageLabel>
+            </State>
+            <State id="statusDisplay">
+                <ValueType>String</ValueType>
+                <TriggerLabel>Status Display</TriggerLabel>
+                <ControlPageLabel>Status Display</ControlPageLabel>
+            </State>
+        </States>
+        <UiDisplayStateId>statusDisplay</UiDisplayStateId>
+    </Device>
+</Devices>

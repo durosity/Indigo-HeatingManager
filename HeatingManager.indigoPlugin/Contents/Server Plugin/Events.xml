@@ -1,0 +1,422 @@
+<?xml version="1.0"?>
+<Events>
+    <Event id="boostStarted" deviceFilter="self.hotWaterTank">
+        <Name>Boost Started</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="boostEnded" deviceFilter="self.hotWaterTank">
+        <Name>Boost Ended</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="targetReached" deviceFilter="self.hotWaterTank">
+        <Name>Target Temperature Reached</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="fellBelowMin" deviceFilter="self.hotWaterTank">
+        <Name>Fell Below Minimum Temperature</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="fuelSwitched" deviceFilter="self.hotWaterTank">
+        <Name>Fuel Switched</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="presenceHeatingTriggered" deviceFilter="self.hotWaterTank">
+        <Name>Presence Heating Triggered</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="presenceHeatingEnded" deviceFilter="self.hotWaterTank">
+        <Name>Presence Heating Ended</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="noFuelAvailable" deviceFilter="self.hotWaterTank">
+        <Name>No Fuel Available (warning)</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="faultDetected" deviceFilter="self.hotWaterTank">
+        <Name>Fault Detected</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="faultCleared" deviceFilter="self.hotWaterTank">
+        <Name>Fault Cleared</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="fuelFallbackActivated" deviceFilter="self.hotWaterTank">
+        <Name>Fuel Fallback Activated</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="stuckOnProtection" deviceFilter="self.hotWaterTank">
+        <Name>Stuck-On Protection Triggered</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="heatRateLearned" deviceFilter="self.hotWaterTank">
+        <Name>Heat Rate Learned</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="drawEventDetected" deviceFilter="self.hotWaterTank">
+        <Name>Draw Event Detected</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="savingSessionStarted" deviceFilter="self.hotWaterTank">
+        <Name>Saving Session Started</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="savingSessionEnded" deviceFilter="self.hotWaterTank">
+        <Name>Saving Session Ended</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="drawEventStarted" deviceFilter="self.hotWaterTank">
+        <Name>Hot Water Draw Started</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="drawEventEnded" deviceFilter="self.hotWaterTank">
+        <Name>Hot Water Draw Ended</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="legionellaCycleCompleted" deviceFilter="self.hotWaterTank">
+        <Name>Legionella Cycle Completed</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="legionellaOverdue" deviceFilter="self.hotWaterTank">
+        <Name>Legionella Cycle Overdue</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="heatingSleepStarted" deviceFilter="self.hotWaterTank">
+        <Name>Heating Sleep Started</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="heatingSleepEnded" deviceFilter="self.hotWaterTank">
+        <Name>Heating Sleep Ended</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Hot Water Tank:</Label>
+                <List class="self" filter="self.hotWaterTank"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="zoneHeatingStarted" deviceFilter="self.heatingZone">
+        <Name>Zone: Heating Started</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Heating Zone:</Label>
+                <List class="self" filter="self.heatingZone"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="zoneHeatingStopped" deviceFilter="self.heatingZone">
+        <Name>Zone: Heating Stopped</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Heating Zone:</Label>
+                <List class="self" filter="self.heatingZone"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="zoneTrvStartedCalling" deviceFilter="self.heatingZone">
+        <Name>Zone: TRV Started Calling</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Heating Zone:</Label>
+                <List class="self" filter="self.heatingZone"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="zoneTrvStoppedCalling" deviceFilter="self.heatingZone">
+        <Name>Zone: TRV Stopped Calling</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Heating Zone:</Label>
+                <List class="self" filter="self.heatingZone"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="zoneFaultDetected" deviceFilter="self.heatingZone">
+        <Name>Zone: Fault Detected</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Heating Zone:</Label>
+                <List class="self" filter="self.heatingZone"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="zoneFaultCleared" deviceFilter="self.heatingZone">
+        <Name>Zone: Fault Cleared</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Heating Zone:</Label>
+                <List class="self" filter="self.heatingZone"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="zoneStuckOnProtection" deviceFilter="self.heatingZone">
+        <Name>Zone: Stuck-On Protection Triggered</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Heating Zone:</Label>
+                <List class="self" filter="self.heatingZone"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="zoneSleepStarted" deviceFilter="self.heatingZone">
+        <Name>Zone: Sleep Started</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Heating Zone:</Label>
+                <List class="self" filter="self.heatingZone"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="zoneSleepEnded" deviceFilter="self.heatingZone">
+        <Name>Zone: Sleep Ended</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Heating Zone:</Label>
+                <List class="self" filter="self.heatingZone"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="roomHeatingStarted" deviceFilter="self.roomClimate">
+        <Name>Room: Heating Started</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Room Climate:</Label>
+                <List class="self" filter="self.roomClimate"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="roomHeatingStopped" deviceFilter="self.roomClimate">
+        <Name>Room: Heating Stopped</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Room Climate:</Label>
+                <List class="self" filter="self.roomClimate"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="roomCoolingStarted" deviceFilter="self.roomClimate">
+        <Name>Room: Cooling Started</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Room Climate:</Label>
+                <List class="self" filter="self.roomClimate"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="roomCoolingStopped" deviceFilter="self.roomClimate">
+        <Name>Room: Cooling Stopped</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Room Climate:</Label>
+                <List class="self" filter="self.roomClimate"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="roomManualOverrideDetected" deviceFilter="self.roomClimate">
+        <Name>Room: Manual Override Detected</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Room Climate:</Label>
+                <List class="self" filter="self.roomClimate"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="roomManualOverrideEnded" deviceFilter="self.roomClimate">
+        <Name>Room: Manual Override Ended</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Room Climate:</Label>
+                <List class="self" filter="self.roomClimate"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="roomTempStale" deviceFilter="self.roomClimate">
+        <Name>Room: Temperature Sensor Stale</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Room Climate:</Label>
+                <List class="self" filter="self.roomClimate"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="roomWindowOpened" deviceFilter="self.roomClimate">
+        <Name>Room: Window Opened</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Room Climate:</Label>
+                <List class="self" filter="self.roomClimate"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="roomAllWindowsClosed" deviceFilter="self.roomClimate">
+        <Name>Room: All Windows Closed</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Room Climate:</Label>
+                <List class="self" filter="self.roomClimate"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="roomDoorOpened" deviceFilter="self.roomClimate">
+        <Name>Room: Door Opened</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Room Climate:</Label>
+                <List class="self" filter="self.roomClimate"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+
+    <Event id="roomAllDoorsClosed" deviceFilter="self.roomClimate">
+        <Name>Room: All Doors Closed</Name>
+        <ConfigUI>
+            <Field type="menu" id="deviceId">
+                <Label>Room Climate:</Label>
+                <List class="self" filter="self.roomClimate"/>
+            </Field>
+        </ConfigUI>
+    </Event>
+</Events>
