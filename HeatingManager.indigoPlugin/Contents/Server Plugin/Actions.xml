@@ -1,0 +1,244 @@
+<?xml version="1.0"?>
+<Actions>
+    <Action id="boostNow" deviceFilter="self.hotWaterTank">
+        <Name>Tank: Boost Now</Name>
+        <CallbackMethod>actionBoostNow</CallbackMethod>
+        <ConfigUI>
+            <Field type="textfield" id="duration" defaultValue="">
+                <Label>Duration (mins) - leave blank for device default:</Label>
+            </Field>
+            <Field type="label" id="lblDurHint" fontColor="darkgray" fontSize="small">
+                <Label>Accepts a number or a variable substitution like %%v:123456789%%.</Label>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <Action id="cancelBoost" deviceFilter="self.hotWaterTank">
+        <Name>Tank: Cancel Boost</Name>
+        <CallbackMethod>actionCancelBoost</CallbackMethod>
+    </Action>
+
+    <Action id="setTargetTemp" deviceFilter="self.hotWaterTank">
+        <Name>Tank: Set Target Temperature</Name>
+        <CallbackMethod>actionSetTargetTemp</CallbackMethod>
+        <ConfigUI>
+            <Field type="textfield" id="value" defaultValue="55">
+                <Label>Target temperature:</Label>
+            </Field>
+            <Field type="label" id="lblHint" fontColor="darkgray" fontSize="small">
+                <Label>Accepts a number or a variable substitution like %%v:123456789%%. Persists across plugin restarts (updates device config).</Label>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <Action id="setMinimumUpperTemp" deviceFilter="self.hotWaterTank">
+        <Name>Tank: Set Minimum Upper Temperature</Name>
+        <CallbackMethod>actionSetMinimumUpperTemp</CallbackMethod>
+        <ConfigUI>
+            <Field type="textfield" id="value" defaultValue="50">
+                <Label>Minimum upper temperature:</Label>
+            </Field>
+            <Field type="label" id="lblHint" fontColor="darkgray" fontSize="small">
+                <Label>Accepts a number or a variable substitution like %%v:123456789%%.</Label>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <Action id="setMinimumLowerTemp" deviceFilter="self.hotWaterTank">
+        <Name>Tank: Set Minimum Lower Temperature</Name>
+        <CallbackMethod>actionSetMinimumLowerTemp</CallbackMethod>
+        <ConfigUI>
+            <Field type="textfield" id="value" defaultValue="30">
+                <Label>Minimum lower temperature:</Label>
+            </Field>
+            <Field type="label" id="lblHint" fontColor="darkgray" fontSize="small">
+                <Label>Accepts a number or a variable substitution like %%v:123456789%%.</Label>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <Action id="forceFuel" deviceFilter="self.hotWaterTank">
+        <Name>Tank: Force Fuel</Name>
+        <CallbackMethod>actionForceFuel</CallbackMethod>
+        <ConfigUI>
+            <Field type="menu" id="fuel" defaultValue="auto">
+                <Label>Fuel:</Label>
+                <List>
+                    <Option value="gas">Gas</Option>
+                    <Option value="electric">Electric</Option>
+                    <Option value="both">Both</Option>
+                    <Option value="auto">Auto (clear force)</Option>
+                </List>
+            </Field>
+            <Field type="textfield" id="duration" defaultValue="">
+                <Label>Duration (mins) - leave blank for indefinite:</Label>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <Action id="clearForceFuel" deviceFilter="self.hotWaterTank">
+        <Name>Tank: Clear Force Fuel</Name>
+        <CallbackMethod>actionClearForceFuel</CallbackMethod>
+    </Action>
+
+    <Action id="sleepHeating" deviceFilter="self.hotWaterTank">
+        <Name>Tank: Sleep Heating</Name>
+        <CallbackMethod>actionSleepHeating</CallbackMethod>
+        <ConfigUI>
+            <Field type="menu" id="source" defaultValue="both">
+                <Label>Pause:</Label>
+                <List>
+                    <Option value="gas">Gas only</Option>
+                    <Option value="electric">Electric only</Option>
+                    <Option value="both">Both fuels (no heating during sleep)</Option>
+                </List>
+            </Field>
+            <Field type="textfield" id="duration" defaultValue="">
+                <Label>Duration (mins) - blank for indefinite:</Label>
+            </Field>
+            <Field type="checkbox" id="allowFallback" defaultValue="false" visibleBindingId="source" visibleBindingValue="gas,electric">
+                <Label>Allow the other fuel to take over while paused</Label>
+            </Field>
+            <Field type="label" id="lblSleepHint" fontColor="darkgray" fontSize="small">
+                <Label>Pauses one or both heat sources for a period. Duration accepts a number or %%v:variableID%%. If pausing a single fuel, the "Allow other fuel" checkbox decides whether the alternate fuel can take over - off means heating stops entirely until sleep ends. The sleep automatically expires after the duration, or use "Wake Heating" to end it early.</Label>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <Action id="wakeHeating" deviceFilter="self.hotWaterTank">
+        <Name>Tank: Wake Heating</Name>
+        <CallbackMethod>actionWakeHeating</CallbackMethod>
+    </Action>
+
+    <Action id="clearFault" deviceFilter="self.hotWaterTank">
+        <Name>Tank: Clear Fault</Name>
+        <CallbackMethod>actionClearFault</CallbackMethod>
+    </Action>
+
+    <Action id="resetHeatRateLearning" deviceFilter="self.hotWaterTank">
+        <Name>Tank: Reset Heat Rate Learning</Name>
+        <CallbackMethod>actionResetLearning</CallbackMethod>
+        <ConfigUI>
+            <Field type="menu" id="fuel" defaultValue="all">
+                <Label>Reset learning for:</Label>
+                <List>
+                    <Option value="gas">Gas only</Option>
+                    <Option value="electric">Electric only</Option>
+                    <Option value="both">Both (boost mode) only</Option>
+                    <Option value="all">All fuels</Option>
+                </List>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <Action id="recalculateEta" deviceFilter="self.hotWaterTank">
+        <Name>Tank: Recalculate ETA Now</Name>
+        <CallbackMethod>actionRecalculateEta</CallbackMethod>
+    </Action>
+
+    <Action id="zoneForceOn" deviceFilter="self.heatingZone">
+        <Name>Zone: Force Heating On</Name>
+        <CallbackMethod>actionZoneForceOn</CallbackMethod>
+        <ConfigUI>
+            <Field type="textfield" id="duration" defaultValue="">
+                <Label>Duration (mins) - blank for indefinite:</Label>
+            </Field>
+            <Field type="label" id="lblHint" fontColor="darkgray" fontSize="small">
+                <Label>Forces the zone relay on regardless of TRV state. Useful for testing or temporarily overriding TRV decisions. Accepts a number or %%v:variableID%%.</Label>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <Action id="zoneForceOff" deviceFilter="self.heatingZone">
+        <Name>Zone: Force Heating Off</Name>
+        <CallbackMethod>actionZoneForceOff</CallbackMethod>
+        <ConfigUI>
+            <Field type="textfield" id="duration" defaultValue="">
+                <Label>Duration (mins) - blank for indefinite:</Label>
+            </Field>
+            <Field type="label" id="lblHint" fontColor="darkgray" fontSize="small">
+                <Label>Forces the zone relay off regardless of TRV state. Accepts a number or %%v:variableID%%.</Label>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <Action id="zoneClearForce" deviceFilter="self.heatingZone">
+        <Name>Zone: Clear Force</Name>
+        <CallbackMethod>actionZoneClearForce</CallbackMethod>
+    </Action>
+
+    <Action id="zoneSleep" deviceFilter="self.heatingZone">
+        <Name>Zone: Sleep</Name>
+        <CallbackMethod>actionZoneSleep</CallbackMethod>
+        <ConfigUI>
+            <Field type="textfield" id="duration" defaultValue="">
+                <Label>Duration (mins) - blank for indefinite:</Label>
+            </Field>
+            <Field type="label" id="lblSleepHint" fontColor="darkgray" fontSize="small">
+                <Label>Pauses the zone's heat call - the relay will not turn on regardless of TRV demand. Duration accepts a number or %%v:variableID%%. Automatically expires after the duration, or use "Wake Zone" to end it early.</Label>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <Action id="zoneWake" deviceFilter="self.heatingZone">
+        <Name>Zone: Wake</Name>
+        <CallbackMethod>actionZoneWake</CallbackMethod>
+    </Action>
+
+    <Action id="zoneClearFault" deviceFilter="self.heatingZone">
+        <Name>Zone: Clear Fault</Name>
+        <CallbackMethod>actionZoneClearFault</CallbackMethod>
+    </Action>
+
+    <Action id="roomSetHeatSetpoint" deviceFilter="self.roomClimate">
+        <Name>Room: Set Heat Setpoint</Name>
+        <CallbackMethod>actionRoomSetHeatSetpoint</CallbackMethod>
+        <ConfigUI>
+            <Field type="textfield" id="value" defaultValue="20">
+                <Label>Heat setpoint:</Label>
+            </Field>
+            <Field type="label" id="lblHint" fontColor="darkgray" fontSize="small">
+                <Label>Accepts a number or %%v:variableID%%.</Label>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <Action id="roomSetCoolSetpoint" deviceFilter="self.roomClimate">
+        <Name>Room: Set Cool Setpoint</Name>
+        <CallbackMethod>actionRoomSetCoolSetpoint</CallbackMethod>
+        <ConfigUI>
+            <Field type="textfield" id="value" defaultValue="24">
+                <Label>Cool setpoint:</Label>
+            </Field>
+            <Field type="label" id="lblHint" fontColor="darkgray" fontSize="small">
+                <Label>Accepts a number or %%v:variableID%%.</Label>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <Action id="roomSetMode" deviceFilter="self.roomClimate">
+        <Name>Room: Set Mode</Name>
+        <CallbackMethod>actionRoomSetMode</CallbackMethod>
+        <ConfigUI>
+            <Field type="menu" id="mode" defaultValue="heat">
+                <Label>Mode:</Label>
+                <List>
+                    <Option value="off">Off</Option>
+                    <Option value="heat">Heat</Option>
+                    <Option value="cool">Cool</Option>
+                    <Option value="auto">Auto</Option>
+                </List>
+            </Field>
+        </ConfigUI>
+    </Action>
+
+    <Action id="roomClearManualOverride" deviceFilter="self.roomClimate">
+        <Name>Room: Clear Manual Override</Name>
+        <CallbackMethod>actionRoomClearManualOverride</CallbackMethod>
+    </Action>
+
+    <Action id="roomSyncComponents" deviceFilter="self.roomClimate">
+        <Name>Room: Sync Components Now</Name>
+        <CallbackMethod>actionRoomSyncComponents</CallbackMethod>
+    </Action>
+</Actions>

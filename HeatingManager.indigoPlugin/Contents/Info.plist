@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>PluginVersion</key>
+    <string>1.4.1</string>
+    <key>ServerApiVersion</key>
+    <string>3.6</string>
+    <key>CFBundleDisplayName</key>
+    <string>Heating Manager</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.durosity.indigoplugin.heatingmanager</string>
+    <key>CFBundleVersion</key>
+    <string>1.4.1</string>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>https://github.com/Durosity/indigo-heatingmanager</string>
+        </dict>
+    </array>
+</dict>
+</plist>

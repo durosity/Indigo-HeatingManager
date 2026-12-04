@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<PluginConfig>
+    <Field type="checkbox" id="globalDebug" defaultValue="false">
+        <Label>Plugin-wide debug logging:</Label>
+        <Description>When enabled, overrides per-device log levels and logs everything at Debug level. Useful when reporting an issue.</Description>
+    </Field>
+    <Field type="label" id="globalDebugDesc" fontColor="darkgray" fontSize="small">
+        <Label>Per-device log levels (None / Basic / Detailed / Debug) are configured on each Hot Water Tank device individually. This setting only forces everything to Debug when ticked.</Label>
+    </Field>
+</PluginConfig>

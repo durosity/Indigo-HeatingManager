@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<MenuItems>
+    <MenuItem id="toggleDebug">
+        <Name>Toggle Plugin Debug Logging</Name>
+        <CallbackMethod>menuToggleDebug</CallbackMethod>
+    </MenuItem>
+    <MenuItem id="startDiagnosticWindow">
+        <Name>Start Diagnostic Window...</Name>
+        <ButtonTitle>Start</ButtonTitle>
+        <CallbackMethod>menuStartDiagnosticWindow</CallbackMethod>
+        <ConfigUI>
+            <Field type="label" id="lblIntro">
+                <Label>Captures verbose diagnostic output for a specified time, then automatically returns to normal logging.</Label>
+            </Field>
+            <Field type="textfield" id="durationMins" defaultValue="60">
+                <Label>Duration (mins):</Label>
+            </Field>
+            <Field type="label" id="lblHint" fontColor="darkgray" fontSize="small">
+                <Label>While active, every tick produces a compact STATE snapshot line for every device, plus full debug detail. You can stop early with the Stop Diagnostic Window menu item.</Label>
+            </Field>
+        </ConfigUI>
+    </MenuItem>
+    <MenuItem id="stopDiagnosticWindow">
+        <Name>Stop Diagnostic Window</Name>
+        <CallbackMethod>menuStopDiagnosticWindow</CallbackMethod>
+    </MenuItem>
+    <MenuItem id="dumpErrorBuffer">
+        <Name>Dump Recent Errors to Log</Name>
+        <CallbackMethod>menuDumpErrorBuffer</CallbackMethod>
+    </MenuItem>
+    <MenuItem id="clearErrorBuffer">
+        <Name>Clear Error Buffer</Name>
+        <CallbackMethod>menuClearErrorBuffer</CallbackMethod>
+    </MenuItem>
+    <MenuItem id="resetAllLearning">
+        <Name>Reset All Heat Rate Learning...</Name>
+        <ButtonTitle>Reset</ButtonTitle>
+        <CallbackMethod>menuResetAllLearning</CallbackMethod>
+        <ConfigUI>
+            <Field type="label" id="warningLbl">
+                <Label>This will wipe learned heat rate data for ALL Hot Water Tank devices. The plugin will need to re-learn heat rates before ETA estimates and fault detection are available again.</Label>
+            </Field>
+            <Field type="checkbox" id="confirm" defaultValue="false">
+                <Label>Confirm reset:</Label>
+            </Field>
+        </ConfigUI>
+    </MenuItem>
+</MenuItems>

@@ -1,0 +1,2 @@
+# Heating Manager - Python dependencies
+# No external dependencies required - uses only Indigo and Python stdlib
